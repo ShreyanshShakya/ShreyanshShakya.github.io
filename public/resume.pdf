@@ -111,7 +111,7 @@ BT
 (- RAVDESS lightweight CNN using MFCC features; published at IEEE DECoN 2025.               ) Tj
 /F1 8.2 Tf
 1 0 0 1 42 389 Tm
-(  Paper abstract reports 72% accuracy; notebook evaluation has leakage caveats) Tj
+(  Paper abstract: 72% accuracy; notebook evaluation has leakage caveats.     ) Tj
 /F2 9.4 Tf
 1 0 0 1 42 374 Tm
 (PUBLICATION) Tj
