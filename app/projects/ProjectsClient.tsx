@@ -19,7 +19,7 @@ export function ProjectsClient() {
         </h1>
         <p className="text-secondary text-lg mb-16 max-w-2xl">
           Engineering case studies — each project is documented with the
-          problem, architecture, challenges, benchmarks, and lessons learned.
+          problem, architecture, engineering challenges, evidence, limitations, and lessons learned.
         </p>
       </motion.div>
 

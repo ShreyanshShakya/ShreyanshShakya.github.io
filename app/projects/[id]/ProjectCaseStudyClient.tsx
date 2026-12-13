@@ -32,7 +32,7 @@ export function ProjectCaseStudyClient({ project }: ProjectCaseStudyClientProps)
       content: null,
       list: project.challenges,
     },
-    { title: "Benchmarks", content: project.benchmarks },
+    { title: "Evidence & Limitations", content: project.benchmarks },
     {
       title: "Lessons Learned",
       content: null,
