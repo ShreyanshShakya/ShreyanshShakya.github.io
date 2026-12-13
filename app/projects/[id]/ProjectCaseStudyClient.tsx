@@ -75,6 +75,23 @@ export function ProjectCaseStudyClient({ project }: ProjectCaseStudyClientProps)
               </div>
             )}
 
+            {project.id === "speech-emotion-recognition" && (
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 mb-8">
+                <p className="text-xs uppercase tracking-widest font-mono text-amber-300 mb-2">Evaluation limitation</p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  The paper abstract reports 72% accuracy. The notebook evaluation is not an independent generalisation estimate: augmentation and PCA were applied before splitting, and the test partition was also used for validation.
+                </p>
+              </div>
+            )}
+            {project.id === "distributed-ml-training" && (
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 mb-8">
+                <p className="text-xs uppercase tracking-widest font-mono text-amber-300 mb-2">Scope note</p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  This is an MVP. Multi-node behavior was partly simulated; it is not presented as a production-scale distributed training benchmark.
+                </p>
+              </div>
+            )}
+
             <div className="flex flex-wrap gap-3 mb-8">
               {project.tags.map((tag) => (
                 <span
