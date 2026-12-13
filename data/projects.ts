@@ -107,7 +107,7 @@ export const featuredProjects = [
       "Audio feature quality can strongly affect classification performance",
       "Evaluation splits should account for speaker variability where possible",
     ],
-    github: "https://github.com/ShreyanshShakya/Speech-Emotion-Recognition",
+    github: "https://github.com/ShreyanshShakya/EmotionRecognition",
     demo: "",
     relatedProjects: ["brain-mri-segmentation", "weather-prediction"],
   },
