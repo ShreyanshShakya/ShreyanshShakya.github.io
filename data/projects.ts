@@ -88,7 +88,7 @@ export const featuredProjects = [
     title: "Speech Emotion Recognition",
     description:
       "Developed a speech emotion recognition pipeline using audio preprocessing, MFCC feature extraction, and deep-learning models for emotion classification.",
-    tags: ["Python", "TensorFlow", "PyTorch", "Librosa", "MFCC", "CNN"],
+    tags: ["Python", "TensorFlow", "Keras", "Librosa", "MFCC", "PCA", "CNN"],
     link: "/projects/speech-emotion-recognition",
     problem:
       "Speech emotion classification must account for differences in speakers, audio quality, and emotional expression.",
