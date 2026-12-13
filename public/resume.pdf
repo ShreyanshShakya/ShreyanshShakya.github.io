@@ -1,140 +1,99 @@
 %PDF-1.4
-%ASCII
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<< /Length 3427 >>
+<<
+/Contents 11 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Shreyansh Shakya) /CreationDate (D:20261213123142+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261213123142+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Shreyansh Shakya \204 Master Resume) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3285
+>>
 stream
-BT
-/F2 9.2 Tf
-1 0 0 1 42 754 Tm
-(SHREYANSH SHAKYA) Tj
-/F1 8.2 Tf
-1 0 0 1 42 742 Tm
-(Banswara, Rajasthan | +91-9116924202 | shreyanshshakya695@gmail.com) Tj
-/F1 8.2 Tf
-1 0 0 1 42 731 Tm
-(LinkedIn: linkedin.com/in/shreyansh-shakya-3b019022a | GitHub: github.com/ShreyanshShakya) Tj
-/F2 9.4 Tf
-1 0 0 1 42 716 Tm
-(EDUCATION) Tj
-/F2 9.2 Tf
-1 0 0 1 42 702 Tm
-(VIT Bhopal University | B.Tech, Computer Science and Engineering) Tj
-/F1 8.2 Tf
-1 0 0 1 42 690 Tm
-(Expected June 2027 | CGPA: 8.44/10) Tj
-/F2 9.4 Tf
-1 0 0 1 42 675 Tm
-(TECHNICAL SKILLS) Tj
-/F1 8.2 Tf
-1 0 0 1 42 661 Tm
-(Programming: Python, SQL, Java \(Basic\)) Tj
-/F1 8.2 Tf
-1 0 0 1 42 650 Tm
-(ML: PyTorch, TensorFlow, Scikit-learn, XGBoost, CatBoost, LightGBM, CNN, 3D U-Net, EfficientNet) Tj
-/F1 8.2 Tf
-1 0 0 1 42 639 Tm
-(GenAI: LLMs, Ollama, Qwen, RAG, embeddings, semantic retrieval, multi-agent systems) Tj
-/F1 8.2 Tf
-1 0 0 1 42 628 Tm
-(Engineering: FastAPI, Docker, Git, GitHub, pytest, gRPC, SQLite, QuantLib) Tj
-/F1 8.2 Tf
-1 0 0 1 42 617 Tm
-(Data: Pandas, NumPy, EDA, feature engineering, model evaluation, Librosa, MFCC) Tj
-/F2 9.4 Tf
-1 0 0 1 42 602 Tm
-(EXPERIENCE) Tj
-/F2 9.2 Tf
-1 0 0 1 42 588 Tm
-(Coding Jr | AI Research Intern | April 2025 - July 2025) Tj
-/F1 8.2 Tf
-1 0 0 1 42 576 Tm
-(- Conducted AI market research and competitive analysis across 50+ industry participants.) Tj
-/F1 8.2 Tf
-1 0 0 1 42 565 Tm
-(- Prepared 10+ technical presentations and research reports with actionable recommendations.) Tj
-/F2 9.4 Tf
-1 0 0 1 42 550 Tm
-(SELECTED PROJECTS) Tj
-/F2 9.2 Tf
-1 0 0 1 42 536 Tm
-(BondEngine \(BondForge\) | Fixed-Income Pricing and Analytics) Tj
-/F1 8.2 Tf
-1 0 0 1 42 524 Tm
-(- Implemented bond pricing, yield solving, curve-based pricing, and risk analytics with explicit) Tj
-/F1 8.2 Tf
-1 0 0 1 42 513 Tm
-(  financial conventions and REST API validation. QuantLib day-count validation: 86/86 passed.) Tj
-/F1 8.2 Tf
-1 0 0 1 42 502 Tm
-(- Final assignment audit recorded 576 passing tests plus lint, format, type-check, and build checks.) Tj
-/F2 9.2 Tf
-1 0 0 1 42 491 Tm
-(Distributed ML Training Framework | Python, PyTorch DDP, gRPC, SQLite) Tj
-/F1 8.2 Tf
-1 0 0 1 42 479 Tm
-(- Built an MVP coordinating heterogeneous LAN compute nodes with registration, telemetry, job) Tj
-/F1 8.2 Tf
-1 0 0 1 42 468 Tm
-(  queuing, resource-aware scheduling, and PyTorch Distributed Data Parallel integration.) Tj
-/F2 9.2 Tf
-1 0 0 1 42 457 Tm
-(Brain Tumor Segmentation | PyTorch, 3D U-Net, EfficientNet, BraTS 2020) Tj
-/F1 8.2 Tf
-1 0 0 1 42 445 Tm
-(- Compared baseline, EfficientNet, and attention-enhanced 3D models with multimodal MRI) Tj
-/F1 8.2 Tf
-1 0 0 1 42 434 Tm
-(  preprocessing, tumor-aware patch sampling, and mixed-precision training.) Tj
-/F1 8.2 Tf
-1 0 0 1 42 423 Tm
-(- Best reported validation result: 82.56% Dice and 75.75% IoU.) Tj
-/F2 9.2 Tf
-1 0 0 1 42 412 Tm
-(Speech Emotion Recognition | TensorFlow, Lightweight CNN, MFCC, Librosa) Tj
-/F1 8.2 Tf
-1 0 0 1 42 400 Tm
-(- RAVDESS lightweight CNN using MFCC features; published at IEEE DECoN 2025.               ) Tj
-/F1 8.2 Tf
-1 0 0 1 42 389 Tm
-(  Paper abstract: 72% accuracy; notebook evaluation has leakage caveats.     ) Tj
-/F2 9.4 Tf
-1 0 0 1 42 374 Tm
-(PUBLICATION) Tj
-/F2 9.2 Tf
-1 0 0 1 42 360 Tm
-(Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation) Tj
-/F1 8.2 Tf
-1 0 0 1 42 348 Tm
-(and Lightweight CNN | IEEE DECoN 2025 | DOI: 10.1109/DECoN67170.2025.11448083) Tj
-ET
-endstream
+Gau0E?$"^l&q/*0ka-,]mR8lDOoXC+`IJu7i".$1]2a+oU]Dg.1di88U$DXPm2ehA@M?qi;m(.l5%aZ`o]\Qq=O=uN9E4`2JBJ+d?WgdiYZQJ<Qjt[e0O29dp85@KVAl*)FgGYk:)D,Ta(\ZdR#]qfFs'r:j&WFnj-hROBskbARN9FlEU=%Wk*q%m=Ia8:^1"K4#%)2M%25$WT"p;_=iC>j`E-1>S+`g4kLsdZh<OpBgm"p$=Htg/U<WR:XMTR4]46$<%RS.HB!Y34K5!?3eb6ecmC)%Y5?Qfr(2\#>AV8ean90_o>AbD3Cq4e?&NiH[)Ia[NVsSfc1=)q%<l:tb].E12_m6[QNb<Ms?>3GYF?[N^MUs'7kghqU!td6+F(\jS_=oKh%@FE(kkGUF%sB$HoFnj-k/$I1o.8YG(8:oBNn^l1Q)l=#W?]O7Z#g='SGh-KN36`;?/)WR2Z*Ykl/Yh@f^$-K=[u/=VCs1,4VmQ>%n?'mK_gmgl,L8ichB(2q3sihfsJ=bgWn-%!4s8Xg$*Sc^Kh6?/mDYt>,Y0(eB@2S\-U]9?n)htP+dsR5?_Y7mg4:/Vra>kQ=E)Bc^%Z/o>H'toLaU;V@E:pbkmU/4M-%UlQm`o]!gjL?5LA00L*+_jW<!neb!S6iH/mp@FKQ[&FGW'<q?lZB@GOhX5SFiqJan&_u.tod[U4(Ln?'g[h29D^K8;<3:3T$;:6n$G0u>Io6bdh]2`"jb!XMGE-:`>G2bl6kjagN3qFL_91/'hBU_l5Req]W5)1[!Gd:(HO:fU%K$U1q>]/VgKs6_hQLY#d$oonb5t_fn!Jq,!]+"p-ORSL@`8?sO%PO^a^;.L%nN";%1(tgcp:>A-=iC4IY%*.[;G:kC`Kh_NGhR[uoBkL+,Qf+IeV#GXm#Hc(bLR8d'e_K>R1_9p-_`.k_SDBS.nFlOOs@V12?kAEGF&Rr0`2phhN2RuPuP@I:JD\bU54G&(@`!b"DqYlO>fG`IJSWb-o]P#OCdXjK>hejF97^M_6tm<Rj,!n16A27n'%\>b&a-=Tt__ILP&D$h?$'UcDF=bq2KrAgP=mOo56&hf/uM/64pRP_]@#P@JVDgG<AHNg1cM2TK`O,j`JAj7:h:KlI3;YcXMn\dr+>eS_RJjcDA)0rh]],(e"H[XFuYkUOPGo?'&47\^dd$'[9\?-sgrnMdcYAc)=DEmD#FdGlI?lDRWiLl`V?6DT=q<IdQ;g_).:A]:oT0I.?^qV`WsEgjo4@E<G((4&g$/QRimNQTo5p_/iu0c:OVt?sFtc7uYFV\J6SiI1>uKqGPI8@<aM,Hl@q97U9@r)R/3pAI5Oe.EkL1i^QO#2pIPJ^8aEbo95,Ki-%/bLO4R)r+D\#]7iq7711071:[bR4[Qln_;*ib^aJ/s,OjZ,-&>btJ+H=Ih2,+Xl*;iO&glWWcs##d6+c86:XH"`<"0n"2BGX*`J6-X&^&XbpDcnuor]7LUEpGL*ocRO7k@]X58:Ut.p3<pQLg!3`Y=&T;+m[bqIA]C8WKMC2d%uni<]s>'VEQ:VMKA8eaGF(!C4%2;fofRYsns@5Z74Mgj#"'"LBB^GH%MAdHS)H%q6hN56C9\>Dq?[e:<,BDgBb2<7gsg9'cauGGG<ZYb"Sd3k5NMg0h&rcD"-"LiVc'Ujn![W4.+NQ2c1lS;i7^rF)7&?.8e$q;&m$`."gul:W<.]MGbhg23!YAPhN8/cN/8hqKJ%Ue:+(\fMXdE2UJ%n=F,i]N8$lT2O]VX>WZQ)$cS\*saN/aXpS@6*8*/AN[,K:,O>'5Y2LfP"Vm"J23Ek0EQ^D6b+MgJ_Y.JfumiPNTVKcTj3G^!(C>=;5VslTal5YYD[RmE)OW.3N1h&1`t+SRa=Z5S%=B9%jQrg=41N[YZE%"fb7pX3W[2_6H<gX?mY;V#qaL;Na>(CjN487e7Os]0-TA'3$.c0_Z=.0q&VcNcs0>pWq<O!cH0+b?!4o(&BUZaM[H2))P<USSFrg;?--X%F&l%X_9uCn/m%<ZchBs2pJQrPKn\r/8$pun`R7pW-*)t`CrQ!jlfR#NU&N1IHt6jB+V$$AGcL@]%3(j]<LhY`"Zjr_]9DAJ*Gm,@4pJnT7Q?hYQe3i>?k>r+L9V@_Wf@e0]hE<F.$FWMb;df%dr1XF33b['k6E77ncoPdjp'D<0RoP`;nugIL_okS9d]E_--ZREdLW0s`*8AR+B#8?Z>.",>k57GH3%2m:ed>P^*5m[Xs9A$BM=M*OmO-9Xg\o0Q5W+Ql^2]B!ItW.eIN>E4@W.Z@J]fV!"i)>a`$9@*rHKAD\)Z=Yi[=sX^@IIStt)u0YBZ)$]BZEIHFV`oPb.k)TRE2j>4i`:GJkGm4]ANO&aQUf%;Br]\g]!6!jS)2AF'io9>-.04fb5VW$*\ULK<!qD(]Pgq,"^$&F]W=Ca=Hbgoa8f&ZOV&f[,>3hn,F,0:OQc<%Q0D]-lCLgdMMj@Uo.`9.?RDl+@>5t2;d%Jn`6F6@uEksLmGqdkY^r>AW[9^D[,93<&%n1P'CT,"[j[GcFn-=U7i@EI%_kAd)i;!N*de(9F3GmR7MAhC\pT"W4aqrIDY51sh[if9Arl&l;TM[\&<bdj;jeng7A"]Xi5+cVAVpJd'/<\EO17r(eUlt5u.Z>E<&d;2I6[3\K=J2X%r.a"[Q21rpg(Ai=uOe`_9*Yk:]Z;aUh.1RO>@),HJ,>rrW^3uTMjYZd.L)CS^&j'%kk!rIO,5]n5Ok"l_DQQ^/9.C<<jY:e,MB4`V;5uqgo`@0"c/'Y^MP20d?#B<fN9$o5iGWk=mD_f:J%k$C\l&)jD<MBsnsVUm3WuZLY@>V3#Z)Q8kc*,rVuL-8B_Ff'P0\d>I%F+HC063>iqYI.hI0JX$A9-mdEWr;>MWcH&b&W%i\q,=B^#KXYV(W0,,5cS5.#W*(te9FPFSE,E!V))?f'iqnWok`!k+mCkc9+Bf!aIFLZN/nEVC9j7%h=c0#pl[V3JGk.+;qQ."8,BPW5</HcD5PAAX=J)[c7?dA5K)YgfU*.27n@[6$@kWr0[%@]mp7$e5_kEo#d&2e.Y<%'#"an+o$r9ilNH:&?d_fUR=_5;k'k0h/oIW,ip)7g0R2_.<`*m?WS7d-U^5n\^[51J*eZb,jlBlT8:on#_*$<2uFY12(c$@&<;FO%HTD_+]aj)uG*`]p)d+aUs8P#rTg"_b$k/G;?&(W'8W",kmedp156,^GHZpEZ4B(8Ua_d<Dg+E%`qg.s#0mk[:j8@dK^]erqL.0_NP`+q$D`Dk5S%T*Y&~>endstream
+endobj
+11 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1621
+>>
+stream
+Gau0C?!#cM&:N_CbbNWs.pdWSI587(m]jU9h4tRo/CI)C+DKAkK]@R>=il1]PK";W3,ms/meG(uHY4)uA,9Wihl$N7hno6u#0_a;!mEQ=fIe<%T)F(\GiS$)ro:RuR>r;<@JR@NCbT[<*;H1)]q$0QgQ#]&[UfII%,Wr`MI"#*P:>;YZHcjAn[gr>)q4Ifam0-GXKcXNHjAEPYl."?cVZ[BoF0(:T7pM>'YummnHWKO4MhR6]RUm6B2bi&eei`P2&OPLb]CTS:!\"81\C=?ZRmSPP7i($@`CJ-_'e;<7VGj1@hCRbQE]$Uro,FFhZi)N7mKfl;8[@"(j&q+8g*=oXS,@8b9?e+GqN[a$t7,uR+F^8+>,%Bq%.-n\jJ?.9>tBa:B9Q5_gDU-H>q*9]s/o`A*k-pVW%>64OT%7,^:6s!_+eZfu>_U@@d_eXiMI>&;b!`b4-No8>O+YY_k2i8lV19&tuH#a%Y!B<$L<^aP.W`4kD5`DE1K_\%K]t&h65KOObiI5&=M5,SC\P:]c?00s?RlbR]7'K)h(9qi_;QQOTgL2[$g?dS2>m_RgIU7besj#<H;<6I,>$17_`Y5nF_t,s9$\Uh#l`.D8dXQV,1(;AGVNUlM*mU?S7XTg:lqi<6,7mg.M!qI%I8_p^rJ=`\l&,Z"&IJZqg>AZ1FA'0qRP@dN:!@4I1m'4I!fdULmgDDc$3G$\0@ngMDeX$,>2]^9f.X7<.A=#f2$3X`DWQE`X$A4j:E#..=ISQ5NM8kH-,T'pIb!ZSY`CY1j#mkn.O(1chrXM`.r)1nRtePNE1#_EC*;:R^[F3'KaW,<n_1"6eX$]l'f)1h2S$DdmEb<+&gmdpud6^2Xh@/PUM4mONFf=GJ?c*5J3PI[8raAnJ@[F2I!<*u$Sa4669k;rSSY#j<:ML(rcRG-_2Yls>EoX&H+7Z8ZCWU;IMBQ:H;8r\!P>7D`]YGN\?[&j9^0-9@>D.$m:]&VN'UUnjZIOEZOP04k6Z7I`q*0UaS^,NR=H\&dPAG]!IO=&fL3E(%T%fsFEjS_Cm?KJgNl0tp889Mg'(q'<#1=%`_%4H%OAV?hKhdW0m2g2d/#f[0EIF[cBekmB^7RI'IL)>c%6Bj;hW@Q.;kp@n3Fm`I*/W)IT>"P>BEMI%FZ&Dl2$*?FT!#:XqJtCp(rc*\+7S0o"BfTS2hit5<?mG'2Uq;$>IfAO+@Qp?!kLWd"-IrKnUDE76Njek77e]8glk%/8_9i:3rRcktj]U8*.)6<d_f=L_53/sDDKsc[$NINiXPRlSC!_8]kZml<lI+4l66q>?L$TX_@jKN$kiWI1J_sY"U8'0fJM'-*Tm2."9)[io/2L&dMdaUE%[/g$om5oqh4WMrrX72UX1iCR3!W7^R"o,F5j)Mj:?<4XA(*/?G!5jj"Y^c4#Of8@/e.!KdCj,8[f*ILSPTUH5G".DW;e\ZDs%oA"`-s0B)AN.^:a[5hi=$46V?^=(I&\.QUu,JCW3%gqat`MTt:ZfSRd>[SpN9p]*WN1FYf[WfJi7oi.6d\[Ql442A!lF6li&C7!D`ZBqa!],@R%a2Q#cE(VmB[l]#=:8%#/)PAYaU)S`l$pXlZMgMkR#[/PamcMdj-U!HR~>endstream
 endobj
 xref
-0 7
+0 12
 0000000000 65535 f 
-0000000016 00000 n 
-0000000065 00000 n 
-0000000122 00000 n 
-0000000258 00000 n 
-0000000328 00000 n 
-0000000403 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000446 00000 n 
+0000000650 00000 n 
+0000000854 00000 n 
+0000000922 00000 n 
+0000001227 00000 n 
+0000001292 00000 n 
+0000004669 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<be35b767f2e1e5a878debfdd6c427616><be35b767f2e1e5a878debfdd6c427616>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
+>>
 startxref
-3882
+6382
 %%EOF
