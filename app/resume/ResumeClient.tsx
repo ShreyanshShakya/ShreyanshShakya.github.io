@@ -20,7 +20,7 @@ const sections = [
         <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
           <strong>VIT Bhopal University</strong><span>Expected June 2027</span>
         </div>
-        <p>B.Tech, Computer Science and Engineering | CGPA 8.36/10</p>
+        <p>B.Tech, Computer Science and Engineering | CGPA 8.44/10</p>
       </div>
     ),
   },
