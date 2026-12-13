@@ -6,7 +6,7 @@ import { ExternalLink, FileText, Mic, BrainCircuit, CloudSun } from "lucide-reac
 const researchAreas = [
   {
     title: "Speech Emotion Recognition",
-    description: "Lightweight speech-emotion classification using MFCC features, data augmentation, and convolutional neural networks, with attention to speaker variability and practical model efficiency.",
+    description: "RAVDESS-based speech-emotion classification using MFCC features, data augmentation, and a lightweight CNN, accompanying a published IEEE DECoN 2025 paper.",
     icon: Mic,
     tags: ["Speech AI", "MFCC", "CNN", "Data Augmentation"],
   },
@@ -42,7 +42,7 @@ export function ResearchClient() {
           Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN
         </h2>
         <p className="text-secondary text-sm mb-2">IEEE DECoN 2025</p>
-        <p className="text-secondary text-sm mb-5">Research on data augmentation and a lightweight CNN approach for speech emotion recognition.</p>
+        <p className="text-secondary text-sm mb-5">Published research on data augmentation and a lightweight CNN for speech emotion recognition using RAVDESS.</p>
         <a href="https://doi.org/10.1109/DECoN67170.2025.11448083" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-accent hover:underline">
           Read publication · DOI 10.1109/DECoN67170.2025.11448083 <ExternalLink className="w-3.5 h-3.5" />
         </a>
