@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { social } from "@/data/social";
+import { profile } from "@/data/profile";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { PlausibleAnalytics } from "@/components/analytics/PlausibleAnalytics";
 
@@ -15,8 +16,8 @@ const siteName = "Shreyansh Shakya";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Shreyansh Shakya — AI Engineer & ML Systems Builder", template: "%s | Shreyansh Shakya" },
-  description: "AI Engineer building distributed ML infrastructure, agentic AI systems, and research-driven machine learning applications.",
+  title: { default: "Shreyansh Shakya — AI/ML Engineer Candidate", template: "%s | Shreyansh Shakya" },
+  description: `${profile.positioning} at ${profile.education.institution}, expected ${profile.education.expectedGraduation}. Projects in agentic AI, distributed ML, computer vision, and speech AI.`,
   keywords: ["AI Engineer", "Machine Learning", "Distributed Systems", "Agentic AI", "MLOps", "PyTorch", "Research Engineering"],
   authors: [{ name: "Shreyansh Shakya", url: social.github }],
   creator: "Shreyansh Shakya",
@@ -24,21 +25,21 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website", locale: "en_US", url: siteUrl, siteName,
-    title: "Shreyansh Shakya — AI Engineer & ML Systems Builder",
-    description: "AI Engineer building distributed ML infrastructure, agentic AI systems, and research-driven machine learning applications.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Shreyansh Shakya — AI Engineer & ML Systems Builder" }],
+    title: "Shreyansh Shakya — AI/ML Engineer Candidate",
+    description: `${profile.positioning} at ${profile.education.institution}, expected ${profile.education.expectedGraduation}. Projects in agentic AI, distributed ML, computer vision, and speech AI.`,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shreyansh Shakya — AI/ML Engineer Candidate" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Shreyansh Shakya — AI Engineer & ML Systems Builder",
     description: "AI Engineer building distributed ML infrastructure, agentic AI systems, and research-driven ML applications.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
     creator: "@ShreyanshShakya",
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
 };
