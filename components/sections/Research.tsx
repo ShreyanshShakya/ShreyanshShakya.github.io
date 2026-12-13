@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { HeartPulse, Mic, CloudSun, FileText, ExternalLink } from "lucide-react";
 
 const researchProjects = [
@@ -33,29 +30,18 @@ const researchProjects = [
 ];
 
 export function Research() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section id="research" className="py-20 sm:py-24 relative border-y border-border">
       <div className="container mx-auto px-6">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+        <h2
           className="text-sm text-secondary uppercase tracking-widest font-mono mb-12 sm:mb-16 text-center"
         >
           Research & Publications
-        </motion.h2>
+        </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {researchProjects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : i * 0.1 }}
+            <div key={project.title}
               className="group rounded-xl border border-border bg-card p-6 sm:p-8 hover:border-accent/30 transition-colors duration-300"
             >
               <project.icon className="w-6 h-6 text-accent mb-3 sm:mb-4 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -91,7 +77,7 @@ export function Research() {
                   </a>
                 </div>
               )}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
