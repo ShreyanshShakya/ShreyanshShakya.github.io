@@ -65,6 +65,16 @@ export function ProjectCaseStudyClient({ project }: ProjectCaseStudyClientProps)
               {project.description}
             </p>
 
+            {project.id === "speech-emotion-recognition" && (
+              <div className="rounded-lg border border-accent/30 bg-card p-4 mb-8">
+                <p className="text-xs uppercase tracking-widest font-mono text-accent mb-2">Published research · IEEE DECoN 2025</p>
+                <p className="text-sm text-foreground mb-2">Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN</p>
+                <a href="https://doi.org/10.1109/DECoN67170.2025.11448083" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
+                  DOI: 10.1109/DECoN67170.2025.11448083 <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
             <div className="flex flex-wrap gap-3 mb-8">
               {project.tags.map((tag) => (
                 <span

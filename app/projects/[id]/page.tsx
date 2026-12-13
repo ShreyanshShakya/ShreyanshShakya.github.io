@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       type: "article",
       images: [
         {
-          url: `${siteUrl}/og-image.png`,
+          url: `${siteUrl}/og-image.svg`,
           width: 1200,
           height: 630,
           alt: project.title,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       card: "summary_large_image",
       title: project.title,
       description: project.description,
-      images: [`${siteUrl}/og-image.png`],
+      images: [`${siteUrl}/og-image.svg`],
     },
   };
 }

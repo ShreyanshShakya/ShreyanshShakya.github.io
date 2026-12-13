@@ -101,7 +101,7 @@ export const featuredProjects = [
       "Identified evaluation leakage in the original notebook: augmentation and PCA fitting occur before the random train/test split, and the test partition is also used as validation data",
     ],
     benchmarks:
-      "The IEEE DECoN 2025 paper abstract reports 72% accuracy on RAVDESS. The notebook also reports approximately 72% on its random holdout, but that estimate is not an unbiased independent-test result because of preprocessing and split leakage. The committed HDF5 CNN artifact is 3,841,176 bytes (approximately 3.66 MiB). The matching pca_model.pkl is not included in the repository. No CREMA-D, speaker-independent, cross-corpus, or inference-latency result is claimed.",
+      "The IEEE DECoN 2025 paper abstract reports 72% accuracy on RAVDESS. This is a publication-reported result, not an unbiased independent-test estimate from the repository notebook: augmentation and PCA fitting occur before the random train/test split, and the test partition is also used as validation data. The committed HDF5 CNN artifact is 3,841,176 bytes (approximately 3.66 MiB). The matching pca_model.pkl is not included in the repository. No cross-corpus generalization or inference-latency result is claimed.",
     lessons: [
       "The exact feature transformation and PCA artifact are required to reproduce raw-audio predictions",
       "Augmentation must happen after splitting original recordings to prevent related samples crossing partitions",
