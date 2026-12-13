@@ -7,14 +7,14 @@ export const featuredProjects = [
     tags: ["Python", "Ollama", "Multi-Agent Systems", "Vector Embeddings", "Docker", "Pytest", "Caching"],
     link: "/projects/agentforge",
     problem:
-      "Software engineering tasks often require separate stages of analysis, design, review, and planning, which can be difficult to coordinate in a single prompt.",
+      "Software engineering tasks require coordinated analysis, design, implementation, validation, and repair, with project context retained across tasks.",
     architecture:
       "User request → Analyst / Architect / Critic / Planner / Consensus → File / Polyglot Planner → Coder → syntax, import and pytest validation → bounded Fixer repair loop → project output. Cross-cutting services include MD5 response caching, persistent repair history, semantic project memory with embeddings, and local Ollama inference.",
     challenges: [
-      "Defined responsibilities for specialized agents",
-      "Coordinated outputs across sequential stages",
-      "Used a local model runtime to support development workflows",
-      "Structured the final response around review and consensus",
+      "Separated requirements analysis, architecture, critique, planning, consensus, file planning, coding, and validation responsibilities",
+      "Implemented syntax/compilation, import, and pytest checks with a bounded Fixer repair loop",
+      "Added MD5 agent-response caching and persistent per-file repair history",
+      "Implemented semantic project memory with vector embeddings for context retrieval",
     ],
     benchmarks:
       "The README documents a local-first generation workflow. Python files receive syntax, import, and pytest checks; dependency installation, runtime startup, and API probes are opt-in integration checks. The optional team-memory server is unauthenticated by default and should remain local until configured. No productivity or code-quality gain is claimed.",
@@ -25,7 +25,7 @@ export const featuredProjects = [
     ],
     github: "https://github.com/ShreyanshShakya/agentforge",
     demo: "",
-    relatedProjects: ["distributed-ml-training", "personal-coding-assistant"],
+    relatedProjects: ["distributed-ml-training", "ai-research-orchestrator"],
   },
   {
     id: "brain-mri-segmentation",
