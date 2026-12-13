@@ -19,7 +19,7 @@ export function Hero() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-xs font-mono text-secondary mb-8">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(74,222,128,0.7)]" />
-            Open to AI/ML internships and suitable full-time roles · Remote or open to relocation within India
+            Open to AI/ML internships & suitable full-time roles · Remote or India relocation
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight mb-4 leading-[1.1]">
