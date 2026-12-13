@@ -40,7 +40,7 @@ export function Research() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {researchProjects.map((project, i) => (
+          {researchProjects.map((project) => (
             <div key={project.title}
               className="group rounded-xl border border-border bg-card p-6 sm:p-8 hover:border-accent/30 transition-colors duration-300"
             >
