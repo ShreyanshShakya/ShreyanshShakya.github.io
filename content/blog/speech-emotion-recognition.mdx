@@ -1,143 +1,56 @@
 > **Published — IEEE DECoN 2025**  
 > **DOI:** [10.1109/DECoN67170.2025.11448083](https://doi.org/10.1109/DECoN67170.2025.11448083)  
-> **Title:** *Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN*
+> **Paper:** *Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN*
 
-Speech Emotion Recognition (SER) is a critical component of affective computing—enabling machines to understand not just *what* is said, but *how* it's said. This project presented the full engineering challenge: from raw audio to real-time emotion classification.
+This project explores an eight-class speech emotion classifier built around MFCC-derived audio features and a compact convolutional neural network. The associated paper was published at the 2025 International Conference on Data, Energy and Communication Networks (DECoN).
 
-## Two Architectures: Published vs. Extended
+## Dataset and scope
 
-This project comprises two related but distinct implementations:
+The cited paper's IEEE abstract identifies **RAVDESS** (Ryerson Audio-Visual Database of Emotional Speech and Song) as the dataset and reports **72% classification accuracy**.
 
-### 1. Published Research (IEEE DECoN 2025)
+The public repository notebook also points to RAVDESS. It does not contain a CREMA-D training or evaluation path, so CREMA-D is not claimed as part of this implementation or the reported paper result.
 
-**Lightweight CNN + Enhanced Augmentation** — optimized for the paper's scope:
-- Lightweight CNN architecture (no recurrent layers)
-- Enhanced data augmentation pipeline (pitch shifting, time stretching, noise injection, SpecAugment)
-- Speaker-independent evaluation on RAVDESS and CREMA-D
-- Sub-100ms inference latency
+## Feature pipeline in the repository
 
-### 2. Extended Project Implementation
+The notebook implements the following sequence:
 
-**Hybrid CNN + BiLSTM + Attention** — broader engineering exploration:
-- CNN for local spectral pattern extraction
-- Bidirectional LSTM for temporal dependency modeling
-- Attention pooling for weighted temporal feature aggregation
-- Real-time streaming inference pipeline
+1. Load each RAVDESS WAV recording.
+2. Create augmented variants: original audio, pitch shifts of +2 and -2 semitones, time stretching at 1.2 and 0.8, and additive Gaussian noise.
+3. Extract 13 MFCC coefficients, first-order deltas, and second-order deltas (39 feature channels).
+4. Pad or truncate feature sequences to 200 frames.
+5. Flatten the features and reduce them to 121 dimensions using PCA.
+6. Reshape the reduced representation to 11 × 11, resize it to 32 × 32, and supply it to the CNN.
 
-Both share the same preprocessing foundation. The extended implementation builds on the published work to explore temporal modeling and real-time deployment.
+## Lightweight CNN
 
-## The Problem
+The notebook's Keras model uses two convolutional blocks (32 and 64 filters), batch normalization, max pooling, dropout, a 128-unit dense layer, and an eight-class softmax output.
 
-Human emotional expression in speech varies enormously:
-- **Speaker variability**: Pitch, accent, speaking rate differ wildly
-- **Recording conditions**: Background noise, microphone quality, room acoustics
-- **Class imbalance**: Some emotions (neutral) dominate datasets
-- **Real-time constraints**: Sub-100ms inference for conversational AI
+The committed `emotion_detection_model.h5` artifact is 3,841,176 bytes (approximately 3.66 MiB), below the 5 MB target. The model file contains the CNN; it does not contain the complete raw-audio preprocessing pipeline. The notebook saves a PCA transformer as `pca_model.pkl`, but that transformer is not currently committed to the repository.
 
-## Shared Preprocessing Pipeline
+## Evaluation and limitations
 
-1. **Audio loading** with librosa (consistent sample rate: 22050 Hz)
-2. **Silence removal** using energy-based VAD
-3. **Signal normalization** to [-1, 1] range
-4. **Fixed-length segmentation** (3-second windows with overlap)
+The IEEE paper abstract reports 72% accuracy on RAVDESS. The notebook contains a separate classification report with approximately 72% accuracy on its random holdout partition. That notebook result should not be treated as an unbiased independent test estimate because:
 
-## Published Architecture: Lightweight CNN
+- Augmented versions are generated before the random train/test split, so related versions of one original recording can be distributed across both partitions.
+- PCA is fitted before the train/test split, exposing the transformation to the full dataset.
+- The held-out test partition is also supplied as `validation_data` during training.
 
-The IEEE DECoN 2025 paper focuses on a **lightweight CNN** with enhanced augmentation:
+A stronger follow-up evaluation would split original recordings (preferably by actor) first, augment only the training partition, fit PCA only on training data, use a separate validation set, and evaluate once on an untouched test set.
 
-- **CNN layers**: Local spectral pattern extraction from MFCC sequences
-- **No recurrent layers** — purely convolutional for speed
-- **Enhanced augmentation**: Pitch shifting, time stretching, noise injection, SpecAugment
-- **Output**: 7-8 emotion classes (neutral, happy, sad, angry, fear, disgust, surprise)
-
-## Extended Architecture: Hybrid CNN + BiLSTM + Attention
-
-The broader project implementation explores temporal modeling:
-
-- **CNN layers**: Local spectral pattern extraction from MFCC sequences
-- **BiLSTM layers**: Temporal dependency modeling across utterance
-- **Attention pooling**: Weighted aggregation of temporal features
-- **Output**: 7-8 emotion classes (neutral, happy, sad, angry, fear, disgust, surprise)
-
-## Key Engineering Challenges
-
-### 1. Speaker Generalization
-
-Models easily overfit to training speakers. Solutions:
-- **Data augmentation**: Pitch shifting, time stretching, noise injection
-- **Speaker-independent splits**: Train/test by speaker, not sample
-- **Domain adversarial training**: Gradient reversal for speaker invariance
-
-### 2. Class Imbalance
-
-Neutral class often 40%+ of data. Used:
-- **Weighted cross-entropy** with inverse frequency weights
-- **Focal loss** to focus on hard examples
-- **Oversampling** minority classes in each batch
-
-### 3. Real-Time Inference
-
-- **ONNX export** for optimized inference
-- **Quantization** (INT8) for edge deployment
-- **Streaming chunk processing** with overlap-add for continuous audio
-
-## Results
-
-### Published Work (IEEE DECoN 2025)
-
-The paper reports competitive accuracy with the lightweight CNN on speaker-independent splits. See the [publication](https://doi.org/10.1109/DECoN67170.2025.11448083) for detailed metrics.
-
-### Extended Implementation (Development Measurements)
-
-> **Disclaimer**: The following are **development measurements** from the extended CNN-BiLSTM implementation during project testing, not controlled benchmark results with statistical validation. They reflect the broader project's experimental configuration and should not be cited as formal benchmarks.
-
-| Dataset | Classes | Accuracy | F1 (Macro) | Latency |
-|---------|---------|----------|------------|---------|
-| RAVDESS | 8 | ~78% | ~0.75 | 45ms |
-| CREMA-D | 6 | ~73% | ~0.70 | 52ms |
-
-*Conditions: Speaker-independent splits, single-sample inference, warm model, CPU/GPU varies.*
-
-## Lessons Learned
-
-1. **Preprocessing > Architecture**: Clean, consistent audio pipeline mattered more than model tweaks
-2. **MFCCs still work**: Despite raw waveform trends, MFCCs provide strong perceptual features with low compute
-3. **Train/test split by speaker**: Random splits inflate metrics; speaker-independent is the real test
-4. **Consistency is deployment**: Same preprocessing at train and inference time is non-negotiable
-5. **Hybrid CNN-RNN > Pure approaches**: Local patterns + temporal context both matter for emotion
-6. **Lightweight can be enough**: The published CNN achieved competitive results without recurrent layers—simpler is often better
-
-## Future Work
-
-- Transformer-based speech models (Wav2Vec2, HuBERT fine-tuning)
-- Self-supervised speech representation learning
-- Multimodal emotion recognition (audio + video + text)
-- Cross-lingual emotion recognition
-- Noise-robust speech processing with denoising front-ends
-- Edge deployment (TensorRT, CoreML, TFLite)
-
-## Related Project
-
-This blog post accompanies the **Speech Emotion Recognition** project case study.
-
-[**View Project Case Study →**](/projects/speech-emotion-recognition)
-
-## Resources
-
-- [RAVDESS Dataset](https://zenodo.org/record/1188976)
-- [CREMA-D Dataset](https://github.com/CheyneyComputerScience/CREMA-D)
-- [Librosa Documentation](https://librosa.org/doc/latest/index.html)
-- [TensorFlow/Keras](https://www.tensorflow.org/)
+The repository does not currently establish speaker-independent or cross-corpus generalization, CREMA-D performance, or a measured inference-latency result. Those claims are intentionally not made here.
 
 ## Publication
 
 **Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN**  
-*IEEE DECoN 2025 (Distributed Computing and Networking Conference)*  
-**DOI:** 10.1109/DECoN67170.2025.11448083  
-**Year:** 2025
+IEEE DECoN 2025  
+[DOI: 10.1109/DECoN67170.2025.11448083](https://doi.org/10.1109/DECoN67170.2025.11448083)
 
-**Key Contributions:**
-- Enhanced data augmentation pipeline (pitch shifting, time stretching, noise injection, SpecAugment) tailored for SER
-- Lightweight CNN architecture achieving competitive accuracy with sub-100ms inference latency
-- Speaker-independent evaluation on RAVDESS and CREMA-D datasets
-- Analysis of augmentation impact on cross-speaker generalization
+## Resources
+
+- [RAVDESS dataset](https://zenodo.org/record/1188976)
+- [Librosa documentation](https://librosa.org/doc/latest/index.html)
+- [TensorFlow/Keras documentation](https://www.tensorflow.org/)
+
+## Related project
+
+[View the EmotionRecognition repository](https://github.com/ShreyanshShakya/EmotionRecognition).
