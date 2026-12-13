@@ -13,7 +13,7 @@ export const skills = [
   },
   {
     category: "Audio & Medical AI",
-    items: ["Librosa", "MFCC", "BraTS", "MONAI", "Image Segmentation"],
+    items: ["Librosa", "MFCC", "BraTS 2020", "Image Segmentation"],
   },
   {
     category: "Data & Evaluation",

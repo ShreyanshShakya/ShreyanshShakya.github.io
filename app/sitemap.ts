@@ -8,14 +8,14 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectUrls = featuredProjects.map((project) => ({
-    url: `${siteUrl}${project.link}`,
+    url: `${siteUrl}${project.link.replace(/\/$/, "")}/`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const blogUrls = blogPosts.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
+    url: `${siteUrl}/blog/${post.slug}/`,
     lastModified: new Date(post.date),
     changeFrequency: "yearly" as const,
     priority: 0.6,
@@ -24,31 +24,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${siteUrl}/projects`,
-      lastModified: new Date(),
+      url: `${siteUrl}/projects/`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${siteUrl}/research`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
+      url: `${siteUrl}/research/`,
+      changeFrequency: "yearly",
+      priority: 0.7,
     },
     {
-      url: `${siteUrl}/blog`,
-      lastModified: new Date(),
+      url: `${siteUrl}/blog/`,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/resume`,
-      lastModified: new Date(),
+      url: `${siteUrl}/resume/`,
       changeFrequency: "yearly",
       priority: 0.6,
     },

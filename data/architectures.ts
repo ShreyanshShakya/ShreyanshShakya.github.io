@@ -296,7 +296,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       {
         id: "critic",
         title: "Critic",
-        subtitle: "Review + validation",
+        subtitle: "Review + critique",
         kind: "agent",
         x: 760,
         y: 185,
@@ -313,7 +313,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
 
       {
         id: "generator",
-        title: "Code Generation",
+        title: "File Planner + Coder",
         subtitle: "Ollama / local LLM",
         kind: "model",
         x: 980,
@@ -322,12 +322,42 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       },
 
       {
+        id: "validator",
+        title: "Validator",
+        subtitle: "Syntax + imports + pytest",
+        kind: "safety",
+        x: 980,
+        y: 450,
+        width: 220,
+      },
+
+      {
+        id: "fixer",
+        title: "Bounded Fixer",
+        subtitle: "Repair loop + history",
+        kind: "agent",
+        x: 760,
+        y: 540,
+        width: 220,
+      },
+
+      {
+        id: "memory",
+        title: "Project Memory",
+        subtitle: "Embeddings + MD5 cache",
+        kind: "data",
+        x: 470,
+        y: 540,
+        width: 220,
+      },
+
+      {
         id: "output",
         title: "Validated Project",
-        subtitle: "Code + tests + fixes",
+        subtitle: "Generated files + tests",
         kind: "output",
         x: 980,
-        y: 470,
+        y: 610,
         width: 220,
       },
     ],
@@ -365,18 +395,40 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       },
       {
         from: "generator",
+        to: "validator",
+        color: "success",
+      },
+      {
+        from: "validator",
+        to: "fixer",
+        color: "warning",
+      },
+      {
+        from: "fixer",
+        to: "generator",
+        dashed: true,
+        color: "warning",
+      },
+      {
+        from: "validator",
         to: "output",
         color: "success",
+      },
+      {
+        from: "memory",
+        to: "analyst",
+        dashed: true,
+        color: "secondary",
       },
     ],
 
     footer:
-      "Specialized agents collaborate locally with validation, caching, and code-generation workflows.",
+      "Local Ollama inference supports planning, code generation, syntax/import/pytest validation, and bounded repair. Optional interfaces and integration checks are not part of the core path.",
   },
 
   "brain-mri-segmentation": {
     title: "Brain Tumor Segmentation",
-    subtitle: "3D U-Net → EfficientNet → Attention pipeline",
+    subtitle: "BraTS 2020 volumetric MRI segmentation",
 
     nodes: [
       {
@@ -418,7 +470,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       {
         id: "attention",
         title: "Attention + EfficientNet",
-        subtitle: "Dice 0.8256",
+        subtitle: "Dice 82.56% · IoU 75.75%",
         kind: "model",
         x: 760,
         y: 420,
@@ -474,7 +526,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
     ],
 
     footer:
-      "Best validation Dice: 0.8256 using the Attention + EfficientNet architecture.",
+      "Best project-reported validation result: Dice 82.56% and IoU 75.75% using the Attention + EfficientNet architecture.",
   },
 
   "optimus": {
@@ -851,5 +903,30 @@ export const architectures: Record<string, ArchitectureDefinition> = {
 
     footer:
       "City-specific XGBoost models are exposed through an API-oriented serving layer.",
+  },
+  "realtyai": {
+    title: "RealtyAI",
+    subtitle: "Retrieval-augmented real-estate project assistant",
+    nodes: [
+      { id: "source", title: "Project Sources", subtitle: "Prepared project information", kind: "input", x: 120, y: 150, width: 190 },
+      { id: "documents", title: "Document Builder", subtitle: "Chunking + metadata", kind: "process", x: 400, y: 150, width: 190 },
+      { id: "embed", title: "Embeddings", subtitle: "Sentence Transformers", kind: "model", x: 680, y: 150, width: 190 },
+      { id: "vector", title: "ChromaDB", subtitle: "Vector index", kind: "data", x: 960, y: 150, width: 190 },
+      { id: "hybrid", title: "Hybrid Retriever", subtitle: "Lexical + semantic", kind: "control", x: 120, y: 430, width: 190 },
+      { id: "context", title: "Context Builder", subtitle: "Retrieved evidence", kind: "process", x: 400, y: 430, width: 190 },
+      { id: "llm", title: "OpenRouter Client", subtitle: "Context-grounded response", kind: "model", x: 680, y: 430, width: 190 },
+      { id: "ui", title: "Streamlit UI", subtitle: "Chat interface", kind: "output", x: 960, y: 430, width: 190 },
+    ],
+    edges: [
+      { from: "source", to: "documents", color: "primary" },
+      { from: "documents", to: "embed", color: "secondary" },
+      { from: "embed", to: "vector", color: "secondary" },
+      { from: "vector", to: "hybrid", color: "primary" },
+      { from: "documents", to: "hybrid", color: "secondary", dashed: true },
+      { from: "hybrid", to: "context", color: "primary" },
+      { from: "context", to: "llm", color: "success" },
+      { from: "llm", to: "ui", color: "success" },
+    ],
+    footer: "Retrieval and response generation are separated; no retrieval-quality or deployment benchmark is claimed.",
   },
 };

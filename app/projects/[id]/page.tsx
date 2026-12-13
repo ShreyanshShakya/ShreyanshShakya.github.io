@@ -10,23 +10,28 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const project = featuredProjects.find((p) => p.id === id);
-  
+
   if (!project) {
     return { title: "Project Not Found" };
   }
 
   const siteUrl = "https://shreyanshshakya.github.io";
+  const seoDescription = project.description.length > 155
+    ? `${project.description.slice(0, 152).trimEnd()}…`
+    : project.description;
 
   return {
+    alternates: { canonical: `${project.link.replace(/\/$/, "")}/` },
     title: project.title,
-    description: project.description,
+    description: seoDescription,
     openGraph: {
       title: project.title,
-      description: project.description,
+      description: seoDescription,
       type: "article",
+      url: `${siteUrl}${project.link.replace(/\/$/, "")}/`,
       images: [
         {
-          url: `${siteUrl}/og-image.svg`,
+          url: `${siteUrl}/og-image.png`,
           width: 1200,
           height: 630,
           alt: project.title,
@@ -36,8 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.description,
-      images: [`${siteUrl}/og-image.svg`],
+      description: seoDescription,
+      images: [`${siteUrl}/og-image.png`],
     },
   };
 }
@@ -46,7 +51,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ i
   const resolvedParams = await params;
   const id = resolvedParams.id;
   const project = featuredProjects.find((p) => p.id === id);
-  
+
   if (!project) {
     notFound();
   }

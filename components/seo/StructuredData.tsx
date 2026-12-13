@@ -1,51 +1,62 @@
 import { social } from "@/data/social";
+import { profile } from "@/data/profile";
 
-const siteUrl = "https://shreyanshshakya.github.io";
+const siteUrl = profile.portfolioUrl;
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  email: `mailto:${social.email}`,
+  sameAs: [social.github, social.linkedin],
+  jobTitle: profile.positioning,
+  description:
+    `${profile.education.degree} at ${profile.education.institution}, expected ${profile.education.expectedGraduation}, CGPA ${profile.education.cgpa}. ${profile.availability}, ${profile.workArrangement}.`,
+  affiliation: profile.education.institution,
+  knowsAbout: [
+    "Machine Learning",
+    "Deep Learning",
+    "Medical Image Segmentation",
+    "Speech Emotion Recognition",
+    "Predictive Modeling",
+    "LLM Systems",
+    "PyTorch",
+    "TensorFlow",
+    "Python",
+    "Model Evaluation",
+  ],
+};
+
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: `${profile.name} — ${profile.positioning}`,
+  url: siteUrl,
+  description:
+    `Portfolio of ${profile.name}, open to AI/ML internships and suitable full-time roles in India.`,
+  author: {
     "@type": "Person",
-    name: "Shreyansh Shakya",
+    name: profile.name,
     url: siteUrl,
-    sameAs: [social.github, social.linkedin],
-    jobTitle: "AI/ML Engineer",
-    knowsAbout: [
-      "Machine Learning",
-      "Distributed Machine Learning",
-      "Agentic AI Systems",
-      "Deep Learning",
-      "Medical Image Analysis",
-      "Speech Emotion Recognition",
-      "MLOps",
-      "PyTorch",
-      "Python",
-      "Software Engineering",
-    ],
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "VIT Bhopal University",
-    },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Shreyansh Shakya — AI/ML Engineer Portfolio",
-    url: siteUrl,
-    description:
-      "Portfolio of Shreyansh Shakya, featuring applied machine learning, AI engineering, distributed ML infrastructure, and research projects.",
-    publisher: {
-      "@type": "Person",
-      name: "Shreyansh Shakya",
-    },
-  },
-];
+};
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: `${profile.name} — ${profile.positioning}`,
+  url: siteUrl,
+  mainEntity: personSchema,
+};
 
 export function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify([personSchema, webSiteSchema, profilePageSchema]),
+      }}
     />
   );
 }

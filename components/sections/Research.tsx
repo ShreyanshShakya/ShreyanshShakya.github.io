@@ -1,22 +1,22 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { HeartPulse, Mic, CloudSun, FileText, ExternalLink } from "lucide-react";
+import { publications } from "@/data/research";
 
 const researchProjects = [
   {
     title: "Speech Emotion Recognition",
     description:
-      "RAVDESS-based speech emotion recognition using MFCC features, data augmentation, and a lightweight CNN.",
+      "IEEE Xplore-published work using RAVDESS, MFCC-derived features, data augmentation, and a lightweight CNN. The paper abstract reports 72%; the project page explains why this should not be treated as leakage-free generalisation.",
     icon: Mic,
     tags: ["Speech AI", "CNN", "MFCC", "Audio Processing"],
-    publication: {
-      title: "Speech Emotion Recognition: A Human-Centric Framework with Enhanced Data Augmentation and Lightweight CNN",
-      venue: "IEEE DECoN 2025",
-      doi: "10.1109/DECoN67170.2025.11448083",
-    },
+    publication: publications[0],
   },
   {
     title: "Medical Image Segmentation",
     description:
-      "Experiments with 3D deep-learning architectures for brain MRI tumor segmentation using the BraTS dataset.",
+      "3D deep-learning architectures for brain MRI tumor segmentation on BraTS; Dice improved from 80.57% to 82.56% with 75.75% IoU.",
     icon: HeartPulse,
     tags: ["PyTorch", "3D U-Net", "EfficientNet", "BraTS"],
   },
@@ -30,18 +30,29 @@ const researchProjects = [
 ];
 
 export function Research() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="research" className="py-20 sm:py-24 relative border-y border-border">
       <div className="container mx-auto px-6">
-        <h2
+        <motion.h2
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="text-sm text-secondary uppercase tracking-widest font-mono mb-12 sm:mb-16 text-center"
         >
           Research & Publications
-        </h2>
+        </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {researchProjects.map((project) => (
-            <div key={project.title}
+          {researchProjects.map((project, i) => (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : i * 0.1 }}
               className="group rounded-xl border border-border bg-card p-6 sm:p-8 hover:border-accent/30 transition-colors duration-300"
             >
               <project.icon className="w-6 h-6 text-accent mb-3 sm:mb-4 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -65,7 +76,7 @@ export function Research() {
                     Publication
                   </div>
                   <p className="text-xs text-secondary mb-1 font-medium">{project.publication.title}</p>
-                  <p className="text-xs text-secondary/70 mb-2">{project.publication.venue}</p>
+                  <p className="text-xs text-secondary/70 mb-2">Published and indexed on IEEE Xplore · {project.publication.venue}</p>
                   <a
                     href={`https://doi.org/${project.publication.doi}`}
                     target="_blank"
@@ -75,9 +86,13 @@ export function Research() {
                     DOI: {project.publication.doi}
                     <ExternalLink className="w-3 h-3" />
                   </a>
+                  <div className="mt-2 flex flex-wrap gap-4">
+                    <a href="https://github.com/ShreyanshShakya/EmotionRecognition" target="_blank" rel="noopener noreferrer" className="text-xs text-accent hover:underline">GitHub repository</a>
+                    <a href="/projects/speech-emotion-recognition/" className="text-xs text-accent hover:underline">Project case study</a>
+                  </div>
                 </div>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

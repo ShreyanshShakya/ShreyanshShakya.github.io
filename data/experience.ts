@@ -4,8 +4,8 @@ export const experience = [
     title: "AI Research Intern",
     org: "Coding Jr",
     description: [
-      "Conducted AI market research across 50+ industry participants and synthesized findings into structured competitive analysis.",
-      "Prepared 10+ presentations communicating research findings, technology trends, and competitive insights.",
+      "Conducted AI market research and competitive analysis, synthesizing findings into structured insights.",
+      "Prepared technical presentations communicating research findings, technology trends, and competitive insights.",
     ],
   },
   {

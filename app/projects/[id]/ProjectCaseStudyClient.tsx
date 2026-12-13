@@ -32,7 +32,7 @@ export function ProjectCaseStudyClient({ project }: ProjectCaseStudyClientProps)
       content: null,
       list: project.challenges,
     },
-    { title: "Benchmarks", content: project.benchmarks },
+    { title: "Evidence & Limitations", content: project.benchmarks },
     {
       title: "Lessons Learned",
       content: null,
@@ -72,6 +72,23 @@ export function ProjectCaseStudyClient({ project }: ProjectCaseStudyClientProps)
                 <a href="https://doi.org/10.1109/DECoN67170.2025.11448083" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
                   DOI: 10.1109/DECoN67170.2025.11448083 <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+              </div>
+            )}
+
+            {project.id === "speech-emotion-recognition" && (
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 mb-8">
+                <p className="text-xs uppercase tracking-widest font-mono text-amber-300 mb-2">Evaluation limitation</p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  The paper abstract reports 72% accuracy. The notebook evaluation is not an independent generalisation estimate: augmentation and PCA were applied before splitting, and the test partition was also used for validation.
+                </p>
+              </div>
+            )}
+            {project.id === "distributed-ml-training" && (
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 mb-8">
+                <p className="text-xs uppercase tracking-widest font-mono text-amber-300 mb-2">Scope note</p>
+                <p className="text-sm text-secondary leading-relaxed">
+                  This is an MVP. Multi-node behavior was partly simulated; it is not presented as a production-scale distributed training benchmark.
+                </p>
               </div>
             )}
 

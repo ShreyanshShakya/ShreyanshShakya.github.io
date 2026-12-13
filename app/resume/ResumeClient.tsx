@@ -42,8 +42,8 @@ const sections = [
       <div>
         <div className="flex flex-col sm:flex-row sm:justify-between gap-1"><strong>Coding Jr — AI Research Intern</strong><span>April 2025 – July 2025</span></div>
         <ul className="list-disc pl-5 mt-2 space-y-1">
-          <li>Conducted AI market research and competitive analysis across 50+ industry participants to identify product-development opportunities and technology trends.</li>
-          <li>Prepared 10+ technical presentations and research reports translating findings into structured, actionable recommendations.</li>
+          <li>Conducted AI market research and competitive analysis to identify product-development opportunities and technology trends.</li>
+          <li>Prepared technical presentations and research reports translating findings into structured, actionable recommendations.</li>
         </ul>
       </div>
     ),
@@ -53,11 +53,11 @@ const sections = [
     content: (
       <div className="space-y-4">
         <div>
-          <strong>BondEngine (BondForge) — Fixed-Income Pricing &amp; Analytics</strong>
-          <p className="text-xs mt-1">Python, QuantLib, FastAPI, Financial Mathematics</p>
+          <strong>AgentForge — Multi-Agent Software Engineering Assistant</strong>
+          <p className="text-xs mt-1">Python, Ollama, Multi-Agent Systems, Vector Embeddings, Pytest</p>
           <ul className="list-disc pl-5 mt-1 space-y-1">
-            <li>Implemented bond pricing, yield solving, curve-based pricing, and risk analytics with explicit financial conventions and REST API validation.</li>
-            <li>Validated day-count conventions against QuantLib; the final assignment audit recorded 576 passing tests alongside lint, formatting, type-check, and build checks.</li>
+            <li>Built a local-first multi-agent workflow for requirements analysis, architecture, planning, code generation, validation, and bounded repair.</li>
+            <li>Added semantic project memory, response caching, persistent repair history, and Python syntax/import/pytest checks.</li>
           </ul>
         </div>
         <div>
@@ -74,6 +74,14 @@ const sections = [
           <ul className="list-disc pl-5 mt-1 space-y-1">
             <li>Compared baseline U-Net, EfficientNet U-Net, and attention-enhanced 3D architectures using multimodal MRI preprocessing, tumor-aware patch sampling, and mixed-precision training.</li>
             <li>Best reported validation result: 82.56% Dice and 75.75% IoU.</li>
+          </ul>
+        </div>
+        <div>
+          <strong>RealtyAI — Real-Estate RAG Assistant</strong>
+          <p className="text-xs mt-1">Python, ChromaDB, Embeddings, Hybrid Retrieval, OpenRouter, Streamlit</p>
+          <ul className="list-disc pl-5 mt-1 space-y-1">
+            <li>Built a retrieval-augmented workflow with document preparation, sentence-transformer embeddings, ChromaDB indexing, and hybrid lexical/semantic retrieval.</li>
+            <li>Connected retrieved context to an OpenRouter-backed response client and Streamlit interface; no quality or deployment metric is claimed.</li>
           </ul>
         </div>
         <div>
