@@ -80,7 +80,7 @@ const sections = [
           <strong>Speech Emotion Recognition</strong>
           <p className="text-xs mt-1">TensorFlow, Lightweight CNN, MFCC, Librosa, Data Augmentation</p>
           <ul className="list-disc pl-5 mt-1 space-y-1">
-            <li>Developed a lightweight speech-emotion classifier using MFCC features and data augmentation, achieving 72% accuracy in the evaluated setup.</li>
+            <li>Built a lightweight CNN using MFCC-derived features from RAVDESS audio. The IEEE DECoN 2025 paper abstract reports 72% accuracy; notebook evaluation has data-leakage limitations.</li>
             <li>Research published at IEEE DECoN 2025.</li>
           </ul>
         </div>
