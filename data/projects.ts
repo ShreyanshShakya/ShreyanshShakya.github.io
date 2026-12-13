@@ -87,25 +87,25 @@ export const featuredProjects = [
     id: "speech-emotion-recognition",
     title: "Speech Emotion Recognition",
     description:
-      "Developed a speech emotion recognition pipeline using audio preprocessing, MFCC feature extraction, and deep-learning models for emotion classification.",
-    tags: ["Python", "TensorFlow", "Keras", "Librosa", "MFCC", "PCA", "CNN"],
+      "Built a lightweight eight-class speech emotion classifier using RAVDESS audio, MFCC and delta features, PCA dimensionality reduction, and a compact 2D CNN. The work accompanies an IEEE DECoN 2025 paper reporting 72% accuracy.",
+    tags: ["Python", "TensorFlow", "Keras", "Librosa", "RAVDESS", "MFCC", "PCA", "CNN"],
     link: "/projects/speech-emotion-recognition",
     problem:
-      "Speech emotion classification must account for differences in speakers, audio quality, and emotional expression.",
+      "Speech emotion recognition requires extracting useful acoustic patterns from variable-length audio and mapping them to a defined set of emotion classes.",
     architecture:
-      "Audio preprocessing → MFCC feature extraction → neural-network classification → emotion prediction and evaluation.",
+      "RAVDESS audio → augmentation → 13 MFCCs + first- and second-order deltas (39 channels) → 200-frame padding/truncation → PCA (121 components) → 11 × 11 representation resized to 32 × 32 → eight-class 2D CNN.",
     challenges: [
-      "Prepared audio samples and extracted MFCC features",
-      "Explored convolutional and sequential model architectures",
-      "Considered class balance and speaker variability during evaluation",
-      "Compared model performance using held-out data",
+      "Generated pitch-shifted, time-stretched, and noise-augmented audio samples",
+      "Combined 13 MFCCs with first- and second-order delta features",
+      "Reduced the flattened feature representation with PCA before CNN classification",
+      "Identified evaluation leakage in the original notebook: augmentation and PCA fitting occur before the random train/test split, and the test partition is also used as validation data",
     ],
     benchmarks:
-      "The project references speech emotion datasets including RAVDESS and CREMA-D. Report accuracy and latency only when supported by the final evaluation results.",
+      "The IEEE DECoN 2025 paper abstract reports 72% accuracy on RAVDESS. The notebook also reports approximately 72% on its random holdout, but that estimate is not an unbiased independent-test result because of preprocessing and split leakage. The committed HDF5 CNN artifact is 3,841,176 bytes (approximately 3.66 MiB). The matching pca_model.pkl is not included in the repository. No CREMA-D, speaker-independent, cross-corpus, or inference-latency result is claimed.",
     lessons: [
-      "Consistent preprocessing is essential between training and inference",
-      "Audio feature quality can strongly affect classification performance",
-      "Evaluation splits should account for speaker variability where possible",
+      "The exact feature transformation and PCA artifact are required to reproduce raw-audio predictions",
+      "Augmentation must happen after splitting original recordings to prevent related samples crossing partitions",
+      "Fit dimensionality-reduction transforms on training data only and reserve an untouched test set for final evaluation",
     ],
     github: "https://github.com/ShreyanshShakya/EmotionRecognition",
     demo: "",
