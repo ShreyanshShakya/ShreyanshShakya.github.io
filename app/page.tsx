@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { profile } from "@/data/profile";
 import { Hero } from "@/components/sections/Hero";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { TechnicalFocus } from "@/components/sections/TechnicalFocus";
 import { Research } from "@/components/sections/Research";
 import { Timeline } from "@/components/sections/Timeline";
 import { Skills } from "@/components/sections/Skills";
-import { GithubStats } from "@/components/sections/GithubStats";
+import { ProjectResults } from "@/components/sections/ProjectResults";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
-  title: "Shreyansh Shakya | Machine Learning & AI",
+  alternates: { canonical: "/" },
+  title: profile.positioning,
   description:
-    "Portfolio of Shreyansh Shakya, featuring projects in machine learning, deep learning, medical image segmentation, speech emotion recognition, and predictive modeling.",
+    `${profile.positioning} at ${profile.education.institution}, expected ${profile.education.expectedGraduation}. Open to internships and suitable full-time roles, remote or relocation within India.`,
 };
 
 export default function Home() {
@@ -23,7 +25,7 @@ export default function Home() {
       <Research />
       <Timeline />
       <Skills />
-      <GithubStats />
+      <ProjectResults />
       <Contact />
     </div>
   );
