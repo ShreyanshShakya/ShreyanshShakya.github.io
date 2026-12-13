@@ -67,13 +67,13 @@ export const publications = [
     venue: "IEEE DECoN 2025",
     year: "2025",
     abstract:
-      "Research on speech emotion recognition focused on speaker variability, class imbalance, and computational efficiency through data augmentation and a lightweight convolutional neural network.",
+      "The IEEE DECoN 2025 paper presents data augmentation and a lightweight convolutional neural network for speech emotion recognition using RAVDESS.",
     areas: ["Speech Emotion Recognition", "Deep Learning", "Audio Processing"],
     contributions: [
       "Investigated data augmentation strategies for speech emotion recognition",
       "Developed a lightweight CNN-based approach",
-      "Evaluated the approach on speech emotion datasets",
-      "Studied the effect of augmentation on generalization",
+      "Evaluated the approach on RAVDESS",
+      "Reported 72% accuracy in the paper abstract, with evaluation caveats documented in the project repository",
     ],
     link: "https://doi.org/10.1109/DECoN67170.2025.11448083",
     status: "published",
