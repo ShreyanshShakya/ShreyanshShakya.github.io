@@ -108,10 +108,10 @@ BT
 (Speech Emotion Recognition | TensorFlow, Lightweight CNN, MFCC, Librosa) Tj
 /F1 8.2 Tf
 1 0 0 1 42 400 Tm
-(- Developed an audio emotion classifier using MFCC features and data augmentation; achieved) Tj
+(- RAVDESS lightweight CNN using MFCC features; published at IEEE DECoN 2025.               ) Tj
 /F1 8.2 Tf
 1 0 0 1 42 389 Tm
-(  72% accuracy in the evaluated setup. Research published at IEEE DECoN 2025.) Tj
+(  Paper abstract reports 72% accuracy; notebook evaluation has leakage caveats.) Tj
 /F2 9.4 Tf
 1 0 0 1 42 374 Tm
 (PUBLICATION) Tj
