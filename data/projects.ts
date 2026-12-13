@@ -111,7 +111,6 @@ export const featuredProjects = [
     demo: "",
     relatedProjects: ["agentforge", "weather-prediction"],
   },
-];
   {
     id: "gridlock",
     title: "GridLock — Traffic Demand Prediction",
