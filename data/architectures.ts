@@ -296,7 +296,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       {
         id: "critic",
         title: "Critic",
-        subtitle: "Review + validation",
+        subtitle: "Review + critique",
         kind: "agent",
         x: 760,
         y: 185,
@@ -313,7 +313,7 @@ export const architectures: Record<string, ArchitectureDefinition> = {
 
       {
         id: "generator",
-        title: "Code Generation",
+        title: "File Planner + Coder",
         subtitle: "Ollama / local LLM",
         kind: "model",
         x: 980,
@@ -322,12 +322,42 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       },
 
       {
+        id: "validator",
+        title: "Validator",
+        subtitle: "Syntax + imports + pytest",
+        kind: "safety",
+        x: 980,
+        y: 450,
+        width: 220,
+      },
+
+      {
+        id: "fixer",
+        title: "Bounded Fixer",
+        subtitle: "Repair loop + history",
+        kind: "agent",
+        x: 760,
+        y: 540,
+        width: 220,
+      },
+
+      {
+        id: "memory",
+        title: "Project Memory",
+        subtitle: "Embeddings + MD5 cache",
+        kind: "data",
+        x: 470,
+        y: 540,
+        width: 220,
+      },
+
+      {
         id: "output",
         title: "Validated Project",
-        subtitle: "Code + tests + fixes",
+        subtitle: "Generated files + tests",
         kind: "output",
         x: 980,
-        y: 470,
+        y: 610,
         width: 220,
       },
     ],
@@ -365,8 +395,30 @@ export const architectures: Record<string, ArchitectureDefinition> = {
       },
       {
         from: "generator",
+        to: "validator",
+        color: "success",
+      },
+      {
+        from: "validator",
+        to: "fixer",
+        color: "warning",
+      },
+      {
+        from: "fixer",
+        to: "generator",
+        dashed: true,
+        color: "warning",
+      },
+      {
+        from: "validator",
         to: "output",
         color: "success",
+      },
+      {
+        from: "memory",
+        to: "analyst",
+        dashed: true,
+        color: "secondary",
       },
     ],
 
