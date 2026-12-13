@@ -4,7 +4,7 @@ const researchProjects = [
   {
     title: "Speech Emotion Recognition",
     description:
-      "Research on speech emotion recognition using data augmentation and a lightweight convolutional neural network.",
+      "RAVDESS-based speech emotion recognition using MFCC features, data augmentation, and a lightweight CNN.",
     icon: Mic,
     tags: ["Speech AI", "CNN", "MFCC", "Audio Processing"],
     publication: {
